@@ -1,0 +1,189 @@
+{
+ "validator": "validate/validate_extension.py",
+ "inputs": {
+  "results/extension.json": "b5bf7cc7aa666d0992cd42eb43f46bd6eea224c9b5346baee74dc0f5a20cc547",
+  "results/extension.progress.jsonl": "9443d46447e204cb51aee7ed35cddd044d135bac2941be6224b013836fece512",
+  "results/receipts/extension.json.gz": "d4cacc491f341e0c41e0656910fe7035b99a2612e307ab68e2283888fb0a714e",
+  "results/freeze.json": "b6734de7c9109605bbfe88a2d6435d82a501817f63fd3629d1e459a9d899b801"
+ },
+ "metric_definition": "frontier recall = exhaustive frontier points found by the search / exhaustive frontier size; primary endpoint = queries with coupled as-written recall below 1.0",
+ "limits": "Raw frontier point lists are not saved, so recall is checked for integer hit counts and cross-file agreement, not recomputed from points.",
+ "passed": true,
+ "checks": [
+  {
+   "name": "cohort label",
+   "ok": true,
+   "detail": "evaluation"
+  },
+  {
+   "name": "n_stages is 4",
+   "ok": true,
+   "detail": "4"
+  },
+  {
+   "name": "seed list is 1000 to 1063",
+   "ok": true,
+   "detail": "64 seeds"
+  },
+  {
+   "name": "rows in seed order, one per seed",
+   "ok": true,
+   "detail": "64 rows"
+  },
+  {
+   "name": "no duplicate seeds",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress log matches rows (seed order and coupled recall)",
+   "ok": true,
+   "detail": "64 progress lines"
+  },
+  {
+   "name": "stage cardinalities follow the Data rule (10 GB to 1 TB, 1% to 50% per stage)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "enumerated plans equal across variants and at most 810,000",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recall values in [0, 1]",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "recall x frontier size is an integer hit count (identity)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "primary endpoint 28 of 64 as reported",
+   "ok": true,
+   "detail": "28 of 64"
+  },
+  {
+   "name": "Wilson 95% interval rounds to 0.32 to 0.56",
+   "ok": true,
+   "detail": "0.3229 to 0.5591"
+  },
+  {
+   "name": "keyed recall 1.0 on 64 of 64 (coupled)",
+   "ok": true,
+   "detail": "64 of 64"
+  },
+  {
+   "name": "separable as-written recall 1.0 on 64 of 64",
+   "ok": true,
+   "detail": "64 of 64"
+  },
+  {
+   "name": "separable keyed recall 1.0 on 64 of 64",
+   "ok": true,
+   "detail": "64 of 64"
+  },
+  {
+   "name": "mechanism check holds on every failing query",
+   "ok": true,
+   "detail": "28 failing queries"
+  },
+  {
+   "name": "numerical target met (at least 1 of 64 plus keyed 64 of 64)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "missed points mean 6.3, max 23 at seed 1004",
+   "ok": true,
+   "detail": "6.286, 23, seed 1004"
+  },
+  {
+   "name": "lowest recall 0.914",
+   "ok": true,
+   "detail": "0.9135"
+  },
+  {
+   "name": "kept set ratio mean 1.89 (1.25 to 2.51)",
+   "ok": true,
+   "detail": "1.885 (1.253 to 2.508)"
+  },
+  {
+   "name": "coupled frontier 178 to 631, mean 386",
+   "ok": true,
+   "detail": "178 to 631, mean 385.84"
+  },
+  {
+   "name": "enumerated plans 19,440 to 810,000",
+   "ok": true,
+   "detail": "19440 to 810000"
+  },
+  {
+   "name": "seal hashes in results/freeze.json match current files",
+   "ok": true,
+   "detail": "7 of 7 match"
+  },
+  {
+   "name": "receipt: exit 0, not timed out, runner is run_extension.py",
+   "ok": true,
+   "detail": "returncode 0, 481.806 s"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two rows",
+   "rejected": true
+  },
+  {
+   "name": "score change: one coupled recall 1.0 to 0.99",
+   "rejected": true
+  },
+  {
+   "name": "score change kept consistent with progress log: one failing query set to 1.0",
+   "rejected": true
+  },
+  {
+   "name": "membership change: seed 1063 replaced by 1064",
+   "rejected": true
+  },
+  {
+   "name": "membership change: one seed dropped everywhere",
+   "rejected": true
+  },
+  {
+   "name": "label flip: coupled and separable swapped on one failing query",
+   "rejected": true
+  },
+  {
+   "name": "label flip: as-written and keyed swapped on one failing query",
+   "rejected": true
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 28,
+  "n": 64,
+  "share": 0.4375,
+  "wilson95": [
+   0.3229400962171096,
+   0.5591379113623292
+  ],
+  "keyed_coupled_exact": 64,
+  "separable_as_written_exact": 64,
+  "separable_keyed_exact": 64,
+  "mechanism_check": true,
+  "missed_mean": 6.285714285714286,
+  "missed_max": 23,
+  "missed_max_seed": 1004,
+  "lowest_recall": 0.9135338345864662,
+  "kept_ratio_mean": 1.8854689789063075,
+  "kept_ratio_min": 1.2531914893617022,
+  "kept_ratio_max": 2.5079575596816976,
+  "frontier_min": 178,
+  "frontier_max": 631,
+  "frontier_mean": 385.84375,
+  "enum_min": 19440,
+  "enum_max": 810000
+ }
+}

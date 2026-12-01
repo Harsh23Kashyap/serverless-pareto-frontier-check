@@ -1,0 +1,216 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "In our Python rebuild of Odyssey's planner, Algorithm 2 as written missed at least one exhaustive frontier point on 28 of 64 synthetic 4-stage queries under the coupled cost model (0.44, Wilson 95% interval 0.32 to 0.56).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/primary_endpoint",
+    "results/extension-validation.json#/recomputed/n",
+    "results/extension-validation.json#/recomputed/share",
+    "results/extension-validation.json#/recomputed/wilson95",
+    "results/extension.json#/rows",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "28",
+    "64",
+    "4",
+    "0.44",
+    "95",
+    "0.32",
+    "0.56"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Keying the pruning by (w, s, m) instead of (w, s) reached recall 1.0 on 64 of 64 queries under the same coupled model.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/keyed_coupled_exact",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "1.0",
+    "64"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "With the separable cost model, where the output term does not depend on worker size, Algorithm 2 as written reached recall 1.0 on 64 of 64 queries.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/separable_as_written_exact",
+    "results/extension-validation.json#/recomputed/separable_keyed_exact",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "1.0",
+    "64"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "On all 28 failing queries, the keyed search and the separable control both reached recall 1.0 on the same query.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/mechanism_check",
+    "results/extension-validation.json#/recomputed/primary_endpoint"
+   ],
+   "display_values": [
+    "28",
+    "1.0"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Failing queries missed 6.3 frontier points on average and 23 at most; the worst query had recall 0.914 against a 266-point exhaustive frontier.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/missed_mean",
+    "results/extension-validation.json#/recomputed/missed_max",
+    "results/extension-validation.json#/recomputed/lowest_recall",
+    "results/extension.json#/rows"
+   ],
+   "display_values": [
+    "6.3",
+    "23",
+    "0.914",
+    "266"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The keyed search's largest kept set was 1.89 times the as-written one on average (range 1.25 to 2.51).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/kept_ratio_mean",
+    "results/extension-validation.json#/recomputed/kept_ratio_min",
+    "results/extension-validation.json#/recomputed/kept_ratio_max"
+   ],
+   "display_values": [
+    "1.89",
+    "1.25",
+    "2.51"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Exhaustive frontiers had 178 to 631 points (mean 386), from 19,440 to 810,000 enumerated plans per query.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/frontier_min",
+    "results/extension-validation.json#/recomputed/frontier_max",
+    "results/extension-validation.json#/recomputed/frontier_mean",
+    "results/extension-validation.json#/recomputed/enum_min",
+    "results/extension-validation.json#/recomputed/enum_max"
+   ],
+   "display_values": [
+    "178",
+    "631",
+    "386",
+    "19,440",
+    "810,000"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "An independent validator passed 24 of 24 checks and rejected 7 of 7 planted corruptions, and a clean rerun matched 900 of 900 compared values.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks",
+    "results/extension-validation.json#/corruption_tests",
+    "results/rerun.json#/values_compared",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "24",
+    "7",
+    "900"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Section 7.4.1 of the paper states the two frontiers are equal without showing results; our different result most likely reflects a difference in setup, because the paper does not say how a stage with an unset partition count is scored.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "GAP.md#Weakness",
+    "PROTOCOL.md#Validation scope"
+   ],
+   "display_values": [
+    "7.4.1"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "All numbers come from one rebuilt model with assumed constants, at most 30 configurations per stage, 4 stages and synthetic stage chains, not from Odyssey's code, which is not released.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "PROTOCOL.md#Validation scope",
+    "src/odyssey_model.py"
+   ],
+   "display_values": [
+    "30",
+    "4"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The share of 0.44 is a rough estimate: its interval half-width of 0.12 is wider than the 0.10 precision floor we planned.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/wilson95",
+    "PROTOCOL.md#Analysis plan"
+   ],
+   "display_values": [
+    "0.44",
+    "0.12",
+    "0.10"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  }
+ ]
+}

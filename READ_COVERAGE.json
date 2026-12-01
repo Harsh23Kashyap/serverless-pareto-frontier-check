@@ -1,0 +1,46 @@
+{
+  "paper": {
+    "title": "Odyssey: An End-to-End System for Pareto-Optimal Serverless Query Processing",
+    "version": "arXiv 2510.24307v2",
+    "url": "https://arxiv.org/abs/2510.24307v2",
+    "pdf_sha256": "8109dcb51c9e212044639720117d376615905c0b322faa73ba71331cdd39fc7a"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "5 Odyssey Details (5.1 SL Planner, 5.1.1 to 5.1.4, Algorithms 1 and 2, 5.2 Cost model, 5.3 Query Execution, 5.4 Deployment Model)",
+    "6 Experimental Setup",
+    "7 Evaluation (7.1 to 7.7, all subsections)",
+    "8 Conclusion",
+    "Appendix: Detailed cost model (time model, money model, Tables of terms)"
+  ],
+  "sections_skimmed": ["2 Motivation", "3 Challenges", "4 Design Overview", "9 Related Work", "References"],
+  "pages_total": 15,
+  "pages_read": 11,
+  "pages_skimmed": 4,
+  "pages_read_list": [1, 4, 5, 6, 7, 8, 9, 10, 11, 14, 15],
+  "pages_skimmed_list": [2, 3, 12, 13],
+  "figures_total": 13,
+  "figures_inspected": [
+    "Figure 5: algo-example-v3-new-v3.png (neighbor-confined effects and local Pareto frontier), inspected as image",
+    "Figure 9: algo-combined-new_v3.png (search space size and planning time vs stages), inspected as image"
+  ],
+  "code": {
+    "repo": "none released (paper: 'we plan to open source Odyssey upon publication')",
+    "commit": "",
+    "license": "not applicable",
+    "files_read": []
+  },
+  "excluded": [
+    {"path": "Figures 6, 7, 8, 10, 11, 12 and Section 7.4.2", "reason": "AWS Lambda executions or wall-clock planning time; not reproduced, so read as text only"},
+    {"path": "Sections 2 to 4 and 9", "reason": "express depth; skimmed, nothing claimed from them"}
+  ],
+  "open_questions": [
+    "Figure 9a gives no per-query table; exhaustive and incremental counts must be read off a log-scale plot.",
+    "The paper states the incremental frontier matches exhaustive search but omits the results ('Results omitted for brevity').",
+    "Algorithm 2 keys local frontiers by (w_i, s_i); exactness needs stage latency to combine additively or monotonically across stages. How stage latencies combine end to end is described only as 'combining the execution times of individual workers based on their dependencies and parallelism'.",
+    "t_process_op, t_decompress, t_compress, clientInvRate, baseLatency and the storage prices are not given numerically.",
+    "Which configuration counts Figure 9a reports for the incremental method: total evaluated, or the size of the kept frontier."
+  ]
+}

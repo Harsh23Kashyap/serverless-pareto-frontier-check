@@ -1,0 +1,17 @@
+{"stages": 1, "enumerated": 30, "kept_max": 30, "kept_per_stage": [30]}
+{"stages": 2, "enumerated": 900, "kept_max": 120, "kept_per_stage": [30, 120]}
+{"stages": 3, "enumerated": 5400, "kept_max": 120, "kept_per_stage": [30, 120, 100]}
+{"stages": 4, "enumerated": 32400, "kept_max": 430, "kept_per_stage": [30, 120, 100, 430]}
+{"stages": 5, "enumerated": 194400, "kept_max": 804, "kept_per_stage": [30, 120, 100, 430, 804]}
+{"stages": 6, "enumerated": 1166400, "kept_max": 1212, "kept_per_stage": [30, 120, 100, 430, 804, 1212]}
+{"stages": 7, "enumerated": 6998400, "kept_max": 1526, "kept_per_stage": [30, 120, 100, 430, 804, 1212, 1526]}
+{"seed": 0, "coupled": false, "enumerated": 32400, "exhaustive_frontier": 274, "as_written_recall": 1.0, "as_written_kept_max": 378, "keyed_recall": 1.0, "keyed_kept_max": 520, "seconds": 0.5}
+{"seed": 0, "coupled": true, "enumerated": 32400, "exhaustive_frontier": 250, "as_written_recall": 1.0, "as_written_kept_max": 430, "keyed_recall": 1.0, "keyed_kept_max": 548, "seconds": 0.4}
+{"seed": 1, "coupled": false, "enumerated": 648000, "exhaustive_frontier": 436, "as_written_recall": 1.0, "as_written_kept_max": 1548, "keyed_recall": 1.0, "keyed_kept_max": 3224, "seconds": 9.2}
+{"seed": 1, "coupled": true, "enumerated": 648000, "exhaustive_frontier": 492, "as_written_recall": 1.0, "as_written_kept_max": 1670, "keyed_recall": 1.0, "keyed_kept_max": 3474, "seconds": 9.2}
+{"seed": 2, "coupled": false, "enumerated": 129600, "exhaustive_frontier": 652, "as_written_recall": 1.0, "as_written_kept_max": 918, "keyed_recall": 1.0, "keyed_kept_max": 1348, "seconds": 1.7}
+{"seed": 2, "coupled": true, "enumerated": 129600, "exhaustive_frontier": 641, "as_written_recall": 1.0, "as_written_kept_max": 994, "keyed_recall": 1.0, "keyed_kept_max": 1458, "seconds": 1.8}
+{"seed": 3, "coupled": false, "enumerated": 51840, "exhaustive_frontier": 294, "as_written_recall": 1.0, "as_written_kept_max": 414, "keyed_recall": 1.0, "keyed_kept_max": 832, "seconds": 0.7}
+{"seed": 3, "coupled": true, "enumerated": 51840, "exhaustive_frontier": 368, "as_written_recall": 1.0, "as_written_kept_max": 494, "keyed_recall": 1.0, "keyed_kept_max": 924, "seconds": 0.7}
+{"seed": 4, "coupled": false, "enumerated": 648000, "exhaustive_frontier": 307, "as_written_recall": 1.0, "as_written_kept_max": 842, "keyed_recall": 1.0, "keyed_kept_max": 1494, "seconds": 9.4}
+{"seed": 4, "coupled": true, "enumerated": 648000, "exhaustive_frontier": 373, "as_written_recall": 0.9624664879356568, "as_written_kept_max": 1016, "keyed_recall": 1.0, "keyed_kept_max": 1864, "seconds": 9.7}

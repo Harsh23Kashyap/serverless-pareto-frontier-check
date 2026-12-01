@@ -1,0 +1,1727 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "In our Python rebuild of Odyssey's planner, Algorithm 2 as written missed at least one exhaustive frontier point on 28 of 64 synthetic 4-stage queries under the coupled cost model (0.44, Wilson 95% interval 0.32 to 0.56).",
+   "display_values": [
+    "28",
+    "64",
+    "4",
+    "0.44",
+    "95",
+    "0.32",
+    "0.56"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Keying the pruning by (w, s, m) instead of (w, s) reached recall 1.0 on 64 of 64 queries under the same coupled model.",
+   "display_values": [
+    "1.0",
+    "64"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "With the separable cost model, where the output term does not depend on worker size, Algorithm 2 as written reached recall 1.0 on 64 of 64 queries.",
+   "display_values": [
+    "1.0",
+    "64"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "On all 28 failing queries, the keyed search and the separable control both reached recall 1.0 on the same query.",
+   "display_values": [
+    "28",
+    "1.0"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Failing queries missed 6.3 frontier points on average and 23 at most; the worst query had recall 0.914 against a 266-point exhaustive frontier.",
+   "display_values": [
+    "6.3",
+    "23",
+    "0.914",
+    "266"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The keyed search's largest kept set was 1.89 times the as-written one on average (range 1.25 to 2.51).",
+   "display_values": [
+    "1.89",
+    "1.25",
+    "2.51"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Exhaustive frontiers had 178 to 631 points (mean 386), from 19,440 to 810,000 enumerated plans per query.",
+   "display_values": [
+    "178",
+    "631",
+    "386",
+    "19,440",
+    "810,000"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "An independent validator passed 24 of 24 checks and rejected 7 of 7 planted corruptions, and a clean rerun matched 900 of 900 compared values.",
+   "display_values": [
+    "24",
+    "7",
+    "900"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Section 7.4.1 of the paper states the two frontiers are equal without showing results; our different result most likely reflects a difference in setup, because the paper does not say how a stage with an unset partition count is scored.",
+   "display_values": [
+    "7.4.1"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "All numbers come from one rebuilt model with assumed constants, at most 30 configurations per stage, 4 stages and synthetic stage chains, not from Odyssey's code, which is not released.",
+   "display_values": [
+    "30",
+    "4"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "The share of 0.44 is a rough estimate: its interval half-width of 0.12 is wider than the 0.10 precision floor we planned.",
+   "display_values": [
+    "0.44",
+    "0.12",
+    "0.10"
+   ]
+  }
+ ],
+ "n_stages": 4,
+ "queries": [
+  {
+   "seed": 1000,
+   "cards": [
+    110349781089.3723,
+    11713337620.018856,
+    739259048.2246885,
+    16372266.551688613
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 433,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 566,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 908
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 440,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 606,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 960
+   }
+  },
+  {
+   "seed": 1001,
+   "cards": [
+    167953808825.64734,
+    1785930199.1235445,
+    37217178.23076109,
+    10672666.258174438
+   ],
+   "coupled": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 345,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 458,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 932
+   },
+   "separable": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 244,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 344,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 804
+   }
+  },
+  {
+   "seed": 1002,
+   "cards": [
+    57762012870.254265,
+    2336126143.0780916,
+    435178259.7257428,
+    19971113.441826303
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 630,
+    "as_written_recall": 0.9968253968253968,
+    "as_written_kept_max": 794,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1430
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 557,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 828,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1484
+   }
+  },
+  {
+   "seed": 1003,
+   "cards": [
+    23741859825.5803,
+    648112216.9996473,
+    44884412.67541509,
+    5953338.57184271
+   ],
+   "coupled": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 454,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 618,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1172
+   },
+   "separable": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 365,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 524,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1122
+   }
+  },
+  {
+   "seed": 1004,
+   "cards": [
+    10040628658.640455,
+    167064463.66928053,
+    2871791.929801578,
+    127313.30163692718
+   ],
+   "coupled": {
+    "enumerated": 19440,
+    "exhaustive_frontier": 266,
+    "as_written_recall": 0.9135338345864662,
+    "as_written_kept_max": 498,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 686
+   },
+   "separable": {
+    "enumerated": 19440,
+    "exhaustive_frontier": 325,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 568,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 742
+   }
+  },
+  {
+   "seed": 1005,
+   "cards": [
+    14602874275.49533,
+    5564617834.575942,
+    171207304.69323337,
+    20816766.02508682
+   ],
+   "coupled": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 464,
+    "as_written_recall": 0.9978448275862069,
+    "as_written_kept_max": 552,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1180
+   },
+   "separable": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 357,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 460,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 946
+   }
+  },
+  {
+   "seed": 1006,
+   "cards": [
+    47189227419.463036,
+    4950861664.319205,
+    158740314.20835513,
+    4020829.8278536983
+   ],
+   "coupled": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 456,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 612,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1034
+   },
+   "separable": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 419,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 564,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 980
+   }
+  },
+  {
+   "seed": 1007,
+   "cards": [
+    13881930792.438684,
+    3378905186.863431,
+    417919142.23785585,
+    9017822.606205782
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 533,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 818,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1588
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 481,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 792,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1546
+   }
+  },
+  {
+   "seed": 1008,
+   "cards": [
+    21602573831.671036,
+    5198216105.900234,
+    121693164.6917165,
+    57103270.14043008
+   ],
+   "coupled": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 447,
+    "as_written_recall": 0.9686800894854586,
+    "as_written_kept_max": 480,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1114
+   },
+   "separable": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 355,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 432,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 948
+   }
+  },
+  {
+   "seed": 1009,
+   "cards": [
+    12971820311.699846,
+    466037325.77167666,
+    5663916.4749984145,
+    170247.98740489886
+   ],
+   "coupled": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 379,
+    "as_written_recall": 0.9762532981530343,
+    "as_written_kept_max": 698,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 908
+   },
+   "separable": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 421,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 706,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 856
+   }
+  },
+  {
+   "seed": 1010,
+   "cards": [
+    15487615776.19142,
+    1259802400.214342,
+    456465201.36514753,
+    212270045.12202203
+   ],
+   "coupled": {
+    "enumerated": 648000,
+    "exhaustive_frontier": 429,
+    "as_written_recall": 0.9883449883449883,
+    "as_written_kept_max": 1508,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 3782
+   },
+   "separable": {
+    "enumerated": 648000,
+    "exhaustive_frontier": 373,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1444,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 3568
+   }
+  },
+  {
+   "seed": 1011,
+   "cards": [
+    37004085922.10854,
+    3352119328.8941236,
+    77005318.58616333,
+    1061457.205622732
+   ],
+   "coupled": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 520,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 940,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1178
+   },
+   "separable": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 662,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 852,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1138
+   }
+  },
+  {
+   "seed": 1012,
+   "cards": [
+    40986512530.33478,
+    8688329186.977688,
+    220817044.107415,
+    63948083.95722586
+   ],
+   "coupled": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 459,
+    "as_written_recall": 0.9869281045751634,
+    "as_written_kept_max": 510,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1152
+   },
+   "separable": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 438,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 504,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1122
+   }
+  },
+  {
+   "seed": 1013,
+   "cards": [
+    388137702317.7202,
+    5286516399.368954,
+    734510574.4249381,
+    42306151.61280441
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 277,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 440,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 696
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 274,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 424,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 664
+   }
+  },
+  {
+   "seed": 1014,
+   "cards": [
+    74310126949.84215,
+    7347484040.645473,
+    2464642444.9903893,
+    1197067550.677187
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 193,
+    "as_written_recall": 0.9533678756476683,
+    "as_written_kept_max": 942,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2096
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 201,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 972,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2206
+   }
+  },
+  {
+   "seed": 1015,
+   "cards": [
+    52457292386.04884,
+    5638919592.593283,
+    693033238.180961,
+    9968925.690276412
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 439,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 624,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1052
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 443,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 648,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1118
+   }
+  },
+  {
+   "seed": 1016,
+   "cards": [
+    28574799608.45532,
+    1614756366.0611389,
+    64402614.12103689,
+    6220272.886529924
+   ],
+   "coupled": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 555,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 774,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1336
+   },
+   "separable": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 518,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 738,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1396
+   }
+  },
+  {
+   "seed": 1017,
+   "cards": [
+    686599540781.4738,
+    170656064257.83115,
+    76648725785.39174,
+    8002842638.79305
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 234,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 958,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1696
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 209,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 854,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1422
+   }
+  },
+  {
+   "seed": 1018,
+   "cards": [
+    154152615712.53992,
+    9139295534.230873,
+    2764322284.63877,
+    668667349.0428039
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 207,
+    "as_written_recall": 0.966183574879227,
+    "as_written_kept_max": 1028,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2084
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 192,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 946,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1878
+   }
+  },
+  {
+   "seed": 1019,
+   "cards": [
+    27155244485.776302,
+    1278313647.210178,
+    79407151.27320625,
+    20318157.217227496
+   ],
+   "coupled": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 418,
+    "as_written_recall": 0.9976076555023924,
+    "as_written_kept_max": 554,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1128
+   },
+   "separable": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 369,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 482,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1162
+   }
+  },
+  {
+   "seed": 1020,
+   "cards": [
+    143681378488.1593,
+    4358692988.522524,
+    58607883.73227926,
+    9312618.568568762
+   ],
+   "coupled": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 235,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 306,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 552
+   },
+   "separable": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 174,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 242,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 510
+   }
+  },
+  {
+   "seed": 1021,
+   "cards": [
+    56075904191.45084,
+    769379145.0983161,
+    372054828.96517223,
+    5786496.243841776
+   ],
+   "coupled": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 593,
+    "as_written_recall": 0.9932546374367622,
+    "as_written_kept_max": 798,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1394
+   },
+   "separable": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 568,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 780,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1330
+   }
+  },
+  {
+   "seed": 1022,
+   "cards": [
+    10024282352.058718,
+    3642636297.571655,
+    366009916.5453512,
+    45829095.1539413
+   ],
+   "coupled": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 480,
+    "as_written_recall": 0.9916666666666667,
+    "as_written_kept_max": 654,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1228
+   },
+   "separable": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 408,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 664,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1308
+   }
+  },
+  {
+   "seed": 1023,
+   "cards": [
+    47614382892.48237,
+    16475285070.339401,
+    5783881263.578594,
+    1075794901.5490835
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 234,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1028,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2036
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 222,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 998,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2000
+   }
+  },
+  {
+   "seed": 1024,
+   "cards": [
+    44149311805.52645,
+    1212991096.2020454,
+    51642383.3839872,
+    16469450.016978823
+   ],
+   "coupled": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 408,
+    "as_written_recall": 0.9877450980392157,
+    "as_written_kept_max": 508,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1094
+   },
+   "separable": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 317,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 420,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 996
+   }
+  },
+  {
+   "seed": 1025,
+   "cards": [
+    438767784692.3619,
+    51392482845.10067,
+    969123229.5080094,
+    26561469.68339557
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 392,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 422,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 758
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 365,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 398,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 718
+   }
+  },
+  {
+   "seed": 1026,
+   "cards": [
+    21952015051.803795,
+    2251960524.72594,
+    48209163.77915561,
+    554036.2790142056
+   ],
+   "coupled": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 423,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 740,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 940
+   },
+   "separable": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 505,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 682,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 928
+   }
+  },
+  {
+   "seed": 1027,
+   "cards": [
+    11374939939.319193,
+    1025693724.6497825,
+    93586043.64853477,
+    978985.4475866647
+   ],
+   "coupled": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 516,
+    "as_written_recall": 0.998062015503876,
+    "as_written_kept_max": 920,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1194
+   },
+   "separable": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 625,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 822,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1078
+   }
+  },
+  {
+   "seed": 1028,
+   "cards": [
+    428886283724.5943,
+    19416570144.545307,
+    2725885587.86275,
+    55419734.56307524
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 226,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 360,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 598
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 211,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 344,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 600
+   }
+  },
+  {
+   "seed": 1029,
+   "cards": [
+    471579233971.9161,
+    117950139804.17313,
+    1429821750.3805192,
+    29371043.495729312
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 452,
+    "as_written_recall": 0.9977876106194691,
+    "as_written_kept_max": 480,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 934
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 418,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 450,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 836
+   }
+  },
+  {
+   "seed": 1030,
+   "cards": [
+    29766618101.005463,
+    328489596.27982134,
+    78972691.31691954,
+    7489119.844091843
+   ],
+   "coupled": {
+    "enumerated": 51840,
+    "exhaustive_frontier": 385,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 530,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 998
+   },
+   "separable": {
+    "enumerated": 51840,
+    "exhaustive_frontier": 335,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 470,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 924
+   }
+  },
+  {
+   "seed": 1031,
+   "cards": [
+    242735797621.3696,
+    99997286279.00133,
+    13334266758.108124,
+    1893121863.7428145
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 332,
+    "as_written_recall": 0.9939759036144579,
+    "as_written_kept_max": 1356,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2622
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 311,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1244,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2430
+   }
+  },
+  {
+   "seed": 1032,
+   "cards": [
+    569482014417.3456,
+    14263037270.567186,
+    7034308844.809953,
+    1146254956.7708788
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 192,
+    "as_written_recall": 0.9895833333333334,
+    "as_written_kept_max": 988,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1926
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 182,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 866,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1882
+   }
+  },
+  {
+   "seed": 1033,
+   "cards": [
+    453185759222.0394,
+    137870969486.88342,
+    50541662707.85437,
+    5843287375.985512
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 275,
+    "as_written_recall": 0.9272727272727272,
+    "as_written_kept_max": 1074,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1886
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 223,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 984,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1696
+   }
+  },
+  {
+   "seed": 1034,
+   "cards": [
+    913109119763.8981,
+    17148844448.414831,
+    232292046.64059606,
+    85176015.82081139
+   ],
+   "coupled": {
+    "enumerated": 259200,
+    "exhaustive_frontier": 178,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 348,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 742
+   },
+   "separable": {
+    "enumerated": 259200,
+    "exhaustive_frontier": 149,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 298,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 674
+   }
+  },
+  {
+   "seed": 1035,
+   "cards": [
+    43629571911.194984,
+    1930264490.0361745,
+    423426076.71036464,
+    169696395.24353674
+   ],
+   "coupled": {
+    "enumerated": 486000,
+    "exhaustive_frontier": 508,
+    "as_written_recall": 0.9763779527559056,
+    "as_written_kept_max": 1474,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 3366
+   },
+   "separable": {
+    "enumerated": 486000,
+    "exhaustive_frontier": 463,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1338,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 3062
+   }
+  },
+  {
+   "seed": 1036,
+   "cards": [
+    38736135364.7151,
+    8889119586.355335,
+    620454370.5950055,
+    7290596.814024349
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 507,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 758,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1104
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 480,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 664,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1056
+   }
+  },
+  {
+   "seed": 1037,
+   "cards": [
+    44123184136.25955,
+    1478252501.3368704,
+    160130311.71809497,
+    9484275.917753212
+   ],
+   "coupled": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 546,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 728,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1292
+   },
+   "separable": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 558,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 756,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1396
+   }
+  },
+  {
+   "seed": 1038,
+   "cards": [
+    45031139689.048515,
+    662060048.2362808,
+    30890852.99884483,
+    1377907.8735500402
+   ],
+   "coupled": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 357,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 594,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 974
+   },
+   "separable": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 459,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 660,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1068
+   }
+  },
+  {
+   "seed": 1039,
+   "cards": [
+    547829957308.426,
+    35909271959.71423,
+    3135137560.698636,
+    617448841.1291705
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 341,
+    "as_written_recall": 0.9912023460410557,
+    "as_written_kept_max": 1552,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 3114
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 304,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1436,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2818
+   }
+  },
+  {
+   "seed": 1040,
+   "cards": [
+    457488852648.48303,
+    97407825178.79059,
+    15764790323.462954,
+    2275010520.3061614
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 301,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1364,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2478
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 272,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1178,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2290
+   }
+  },
+  {
+   "seed": 1041,
+   "cards": [
+    635200453628.949,
+    30567346300.19346,
+    9702891849.134836,
+    549594480.5112323
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 296,
+    "as_written_recall": 0.9932432432432432,
+    "as_written_kept_max": 1178,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2274
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 274,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1142,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2246
+   }
+  },
+  {
+   "seed": 1042,
+   "cards": [
+    51858143321.05694,
+    2224274128.323018,
+    211739193.75956035,
+    39362980.09103369
+   ],
+   "coupled": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 631,
+    "as_written_recall": 0.9904912836767037,
+    "as_written_kept_max": 684,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1528
+   },
+   "separable": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 611,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 670,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1460
+   }
+  },
+  {
+   "seed": 1043,
+   "cards": [
+    21609921661.286785,
+    322149247.9692116,
+    15297208.450145124,
+    4525994.227674691
+   ],
+   "coupled": {
+    "enumerated": 25920,
+    "exhaustive_frontier": 307,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 416,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 924
+   },
+   "separable": {
+    "enumerated": 25920,
+    "exhaustive_frontier": 269,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 388,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 756
+   }
+  },
+  {
+   "seed": 1044,
+   "cards": [
+    10586221255.00524,
+    3042647731.065815,
+    34492185.08237467,
+    12834443.08336109
+   ],
+   "coupled": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 363,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 448,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 970
+   },
+   "separable": {
+    "enumerated": 32400,
+    "exhaustive_frontier": 275,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 362,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 882
+   }
+  },
+  {
+   "seed": 1045,
+   "cards": [
+    497681880386.3545,
+    16243913568.969152,
+    2710074136.724297,
+    241571912.17372116
+   ],
+   "coupled": {
+    "enumerated": 648000,
+    "exhaustive_frontier": 275,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 910,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1942
+   },
+   "separable": {
+    "enumerated": 648000,
+    "exhaustive_frontier": 253,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 814,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1808
+   }
+  },
+  {
+   "seed": 1046,
+   "cards": [
+    14990858628.487053,
+    3610663730.743646,
+    468126144.75067925,
+    29262673.70317573
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 560,
+    "as_written_recall": 0.9892857142857143,
+    "as_written_kept_max": 834,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1600
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 498,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 808,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1522
+   }
+  },
+  {
+   "seed": 1047,
+   "cards": [
+    127857552472.73097,
+    6742983457.485861,
+    244446605.11951205,
+    22847582.62206639
+   ],
+   "coupled": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 436,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 466,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1000
+   },
+   "separable": {
+    "enumerated": 129600,
+    "exhaustive_frontier": 420,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 484,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 982
+   }
+  },
+  {
+   "seed": 1048,
+   "cards": [
+    286037933773.84937,
+    4546602595.702911,
+    1808361128.8759234,
+    42468848.599352434
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 299,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 526,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 896
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 321,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 502,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 914
+   }
+  },
+  {
+   "seed": 1049,
+   "cards": [
+    32835883599.745934,
+    2790663870.3212557,
+    584801966.97803,
+    101536373.97047159
+   ],
+   "coupled": {
+    "enumerated": 324000,
+    "exhaustive_frontier": 461,
+    "as_written_recall": 0.982646420824295,
+    "as_written_kept_max": 858,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2016
+   },
+   "separable": {
+    "enumerated": 324000,
+    "exhaustive_frontier": 417,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 840,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1888
+   }
+  },
+  {
+   "seed": 1050,
+   "cards": [
+    99783181329.37154,
+    3200321521.208315,
+    1575525113.9540317,
+    21991719.600751698
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 429,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 600,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1036
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 446,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 598,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1104
+   }
+  },
+  {
+   "seed": 1051,
+   "cards": [
+    348471307006.43445,
+    7583961339.861033,
+    162532273.34315655,
+    3401410.6260045357
+   ],
+   "coupled": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 257,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 352,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 644
+   },
+   "separable": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 243,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 346,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 594
+   }
+  },
+  {
+   "seed": 1052,
+   "cards": [
+    36591687255.905815,
+    2408720433.6496186,
+    122794544.67807063,
+    47304546.06550207
+   ],
+   "coupled": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 470,
+    "as_written_recall": 0.9765957446808511,
+    "as_written_kept_max": 516,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1140
+   },
+   "separable": {
+    "enumerated": 64800,
+    "exhaustive_frontier": 402,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 512,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1084
+   }
+  },
+  {
+   "seed": 1053,
+   "cards": [
+    490467277414.3705,
+    16247884114.7088,
+    4151526194.6707172,
+    71348511.62370525
+   ],
+   "coupled": {
+    "enumerated": 324000,
+    "exhaustive_frontier": 256,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 432,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 876
+   },
+   "separable": {
+    "enumerated": 324000,
+    "exhaustive_frontier": 240,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 406,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 864
+   }
+  },
+  {
+   "seed": 1054,
+   "cards": [
+    11290945286.942446,
+    2637246732.0890136,
+    173230527.68775314,
+    30385580.351994026
+   ],
+   "coupled": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 475,
+    "as_written_recall": 0.9810526315789474,
+    "as_written_kept_max": 506,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1092
+   },
+   "separable": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 412,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 462,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1012
+   }
+  },
+  {
+   "seed": 1055,
+   "cards": [
+    393789267728.06067,
+    5602669872.880825,
+    548909915.4997287,
+    26340471.902832337
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 288,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 408,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 696
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 299,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 396,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 664
+   }
+  },
+  {
+   "seed": 1056,
+   "cards": [
+    697532196203.5631,
+    11269056399.765543,
+    682940966.0311446,
+    67259897.34246479
+   ],
+   "coupled": {
+    "enumerated": 324000,
+    "exhaustive_frontier": 311,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 560,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1244
+   },
+   "separable": {
+    "enumerated": 324000,
+    "exhaustive_frontier": 290,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 544,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1176
+   }
+  },
+  {
+   "seed": 1057,
+   "cards": [
+    62829243512.50438,
+    4263927770.1012955,
+    153165544.36636454,
+    3016966.3725199252
+   ],
+   "coupled": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 496,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 692,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1124
+   },
+   "separable": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 481,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 746,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1092
+   }
+  },
+  {
+   "seed": 1058,
+   "cards": [
+    12230666464.092827,
+    227112252.49675676,
+    14555950.891622715,
+    3199593.697389922
+   ],
+   "coupled": {
+    "enumerated": 25920,
+    "exhaustive_frontier": 275,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 428,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 828
+   },
+   "separable": {
+    "enumerated": 25920,
+    "exhaustive_frontier": 247,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 364,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 666
+   }
+  },
+  {
+   "seed": 1059,
+   "cards": [
+    79696423655.82863,
+    2853244449.9046955,
+    155162019.20949996,
+    5294676.98432869
+   ],
+   "coupled": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 463,
+    "as_written_recall": 0.9978401727861771,
+    "as_written_kept_max": 622,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1046
+   },
+   "separable": {
+    "enumerated": 97200,
+    "exhaustive_frontier": 429,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 598,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 1034
+   }
+  },
+  {
+   "seed": 1060,
+   "cards": [
+    931126298507.9075,
+    13077439875.91488,
+    4877304742.177336,
+    276998204.846304
+   ],
+   "coupled": {
+    "enumerated": 648000,
+    "exhaustive_frontier": 304,
+    "as_written_recall": 0.993421052631579,
+    "as_written_kept_max": 1026,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2142
+   },
+   "separable": {
+    "enumerated": 648000,
+    "exhaustive_frontier": 305,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 998,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2128
+   }
+  },
+  {
+   "seed": 1061,
+   "cards": [
+    170253149911.3936,
+    14617934843.111135,
+    468213286.59242314,
+    12409037.156033682
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 315,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 410,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 682
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 304,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 398,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 682
+   }
+  },
+  {
+   "seed": 1062,
+   "cards": [
+    202502849542.00894,
+    4004877007.4697804,
+    796324395.7416425,
+    31963289.115368117
+   ],
+   "coupled": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 376,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 536,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 922
+   },
+   "separable": {
+    "enumerated": 162000,
+    "exhaustive_frontier": 378,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 524,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 900
+   }
+  },
+  {
+   "seed": 1063,
+   "cards": [
+    840195912377.062,
+    194649582686.4862,
+    6257536591.768095,
+    2601742933.2406096
+   ],
+   "coupled": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 332,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1378,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2666
+   },
+   "separable": {
+    "enumerated": 810000,
+    "exhaustive_frontier": 324,
+    "as_written_recall": 1.0,
+    "as_written_kept_max": 1268,
+    "keyed_recall": 1.0,
+    "keyed_kept_max": 2752
+   }
+  }
+ ],
+ "summary": {
+  "primary_endpoint": 28,
+  "n": 64,
+  "share": 0.4375,
+  "wilson95": [
+   0.3229400962171096,
+   0.5591379113623292
+  ],
+  "keyed_coupled_exact": 64,
+  "separable_as_written_exact": 64,
+  "separable_keyed_exact": 64,
+  "missed_mean": 6.285714285714286,
+  "missed_max": 23,
+  "missed_max_seed": 1004,
+  "lowest_recall": 0.9135338345864662,
+  "kept_ratio_mean": 1.8854689789063075
+ },
+ "data_sha256": "53091c1dc5559908bd021c7a968ff21b1a8c8bf2d7fdbfed423cb6d3e7154582"
+}

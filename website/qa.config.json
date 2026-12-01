@@ -1,0 +1,16 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-025-desk"],
+  "steps": [
+    {"name": "pick query 1004", "actions": [{"click": "[data-seed='1004']"}], "expect": [{"text": ["#evidence", "Query 1004"]}]},
+    {"name": "switch to the separable model", "actions": [{"click": "[data-model=separable]"}], "expect": [{"text": ["#evidence", "separable cost model"]}]},
+    {"name": "open methods", "actions": [{"click": ".more details:first-child summary"}], "expect": [{"visible": ".more details:first-child p"}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"trigger": "#export", "checker": "python3 website/tools/check_export.py {file}"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

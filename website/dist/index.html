@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Does Odyssey's incremental search keep the whole Pareto frontier? A rebuild check</title>
+  <meta name="description" content="A local rebuild of Odyssey's serverless query planner that checks whether Incremental Pareto Boundary Search returns the same frontier as exhaustive search, with every saved query open for inspection.">
+  <script type="module" crossorigin src="/serverless-pareto-frontier-check/assets/main-DMltFjP_.js"></script>
+  <link rel="stylesheet" crossorigin href="/serverless-pareto-frontier-check/assets/main-XBpoVcLE.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The page needs <code>data.json</code> from the same folder; check the connection and try again.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="sheet" aria-labelledby="title">
+        <div class="sheet-text">
+          <p class="kicker">An independent check of one planner claim in a serverless query paper</p>
+          <h1 id="title">Does incremental search keep the whole Pareto frontier?</h1>
+          <p class="lede">Odyssey plans a serverless query by choosing, for every stage, how many workers to run, how large they are, how the output is split and where it is stored. Searching every combination explodes with the number of stages, so the paper prunes stage by stage with Incremental Pareto Boundary Search. Section 7.4.1 states that this search returns the same cost and latency frontier as exhaustive search.</p>
+          <h2 class="finding-head">What we rebuilt</h2>
+          <p>No Odyssey code is released, so we rebuilt the cost model and both searches in Python from the paper's equations and algorithms, then compared the incremental frontier with the exhaustive one on every saved query.</p>
+          <h2 class="finding-head">Our rebuild, separable cost model, 64 synthetic 4-stage queries</h2>
+          <p class="finding" data-claim="C3">When the output write cost does not depend on worker size, the incremental search reached recall 1.0 on <strong>64 of 64</strong> queries, matching the exhaustive frontier as the paper reports.</p>
+          <p class="setup">A second cost model, where the output write is billed by worker size, gives a different result; it sits in the study section below, under its own heading.</p>
+          <p><a class="button primary" href="#desk">Open the query desk</a></p>
+        </div>
+        <aside class="saved" aria-labelledby="saved-title">
+          <h2 id="saved-title">One saved query, separable cost model</h2>
+          <div id="saved-case"></div>
+        </aside>
+      </section>
+
+      <section class="halves" aria-label="The paper and our work">
+        <article class="half" aria-labelledby="paper-title">
+          <h2 id="paper-title">The paper</h2>
+          <h3>What it set out to do</h3>
+          <p>Run analytical queries on serverless functions and object storage, and return a set of plans where no plan is both cheaper and faster than another, so a user can pick a point on that frontier instead of one fixed trade-off.</p>
+          <h3>Method in plain terms</h3>
+          <p>A cost model predicts latency and money for each stage configuration. Exhaustive search scores every combination across all stages. The incremental search walks the stages in order and, after each stage, keeps only plans that are not beaten on both latency and cost within groups of the same worker count and storage choice. The partition count of a stage is fixed only when the next stage picks its worker count.</p>
+          <h3>What the paper reports for Section 7.4.1</h3>
+          <p data-claim="C9">The paper states the incremental and exhaustive frontiers are equal, without showing those results. It does not say how a stage with an unset partition count is scored.</p>
+          <h3>What we rebuilt from the paper</h3>
+          <p data-claim="C10">No Odyssey code is released. We rebuilt the cost model and both searches in Python, with assumed constants where the paper prints none, at most 30 configurations per stage, 4 stages and synthetic stage chains.</p>
+        </article>
+        <article class="half" aria-labelledby="ours-title">
+          <h2 id="ours-title">Our extension</h2>
+          <h3>Coupled cost model: a different setup</h3>
+          <p>The paper's money equation bills output writes as duration times memory, so a stage's output cost depends on its worker size and on the partition count the next stage sets later. The paper does not say how a stage whose partition count is still unset is scored. We scored it this way and kept the pruning key as written, (w, s).</p>
+          <h3>Coupled cost model: the search as written, 64 synthetic 4-stage queries</h3>
+          <p data-claim="C1">In this setup the search as written missed at least one exhaustive frontier point on 28 of 64 queries (0.44, Wilson 95% interval 0.32 to 0.56).</p>
+          <h3>Coupled cost model: the keyed fix, (w, s, m)</h3>
+          <p data-claim="C2">Grouping plans by worker count, storage and worker size before pruning reached recall 1.0 on 64 of 64 queries under the coupled model.</p>
+          <h3>Coupled cost model: where the misses came from</h3>
+          <p data-claim="C4">On all 28 failing queries, the keyed search and the separable control both reached recall 1.0 on the same query, so the misses appear only where worker size enters the later output term.</p>
+          <h3>Coupled cost model: size of the misses</h3>
+          <p data-claim="C5">Failing queries missed 6.3 frontier points on average and 23 at most. The worst query had recall 0.914 against a 266-point exhaustive frontier.</p>
+          <h3>Coupled cost model: cost of the fix</h3>
+          <p data-claim="C6">The keyed search's largest kept set was 1.89 times the as-written one on average (range 1.25 to 2.51).</p>
+          <h3 id="coupled-saved-title">One saved query, coupled cost model</h3>
+          <div class="saved" role="group" aria-labelledby="coupled-saved-title"><div id="coupled-case"></div></div>
+          <h3>Checks on the 64-query run</h3>
+          <p data-claim="C8">A separately written validator passed 24 of 24 checks and rejected 7 of 7 planted corruptions. A clean rerun matched 900 of 900 compared values.</p>
+        </article>
+      </section>
+
+      <section id="desk" class="desk" aria-labelledby="desk-title" tabindex="-1">
+        <h2 id="desk-title">Query desk: 64 saved synthetic 4-stage queries</h2>
+        <p class="note">Pick a query, read its frontier counts, switch the cost model, compare it with another query and export the pair. A step mark beside a query means the search as written lost frontier points under the coupled model.</p>
+        <div class="desk-grid">
+          <div class="desk-side">
+            <h3 id="query-list-title">Queries</h3>
+            <div class="scroll-region list-region" tabindex="0" role="region" aria-labelledby="query-list-title">
+              <ul id="query-list" class="query-list"></ul>
+            </div>
+          </div>
+          <div class="desk-main">
+            <fieldset class="switch">
+              <legend>Cost model</legend>
+              <button type="button" data-model="coupled" aria-pressed="true">Coupled: output write billed by worker size</button>
+              <button type="button" data-model="separable" aria-pressed="false">Separable: output write independent of worker size</button>
+            </fieldset>
+            <h3 id="evidence-title">Evidence</h3>
+            <div id="evidence" aria-live="polite"></div>
+            <div class="compare">
+              <label for="compare-pick">Compare with query</label>
+              <select id="compare-pick"></select>
+              <div id="compare-out" aria-live="polite"></div>
+            </div>
+            <div class="actions">
+              <button id="export" type="button" class="primary">Export this pair as JSON</button>
+              <button id="play" type="button">Step through queries</button>
+              <button id="pause" type="button">Pause</button>
+              <span id="playstate" class="muted">paused</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="chart" aria-labelledby="chart-title">
+        <h2 id="chart-title">Frontier recall per query, 64 synthetic 4-stage queries, three search and cost model settings</h2>
+        <p class="note">Each tick is one query: the share of exhaustive frontier points the search returned. Only the as-written search under the coupled model has ticks left of 1.0.</p>
+        <div class="scroll-region" tabindex="0" role="region" aria-label="Recall strip"><div id="chart"></div></div>
+        <details>
+          <summary>Chart values as a table</summary>
+          <div class="scroll-region" tabindex="0" role="region" aria-label="Chart values"><table id="chart-table"></table></div>
+        </details>
+      </section>
+
+      <section class="more" aria-label="Methods, limits, evidence and sources">
+        <details>
+          <summary>Methods</summary>
+          <p>Each query is a synthetic chain of 4 stages. The first stage reads a log-uniform 10 GB to 1 TB and each later stage keeps a log-uniform share of the previous stage's bytes; these are assumptions, not TPC-H plans. Every stage offers at most 30 configurations of worker count, worker size and storage. Exhaustive search enumerates every plan and keeps the latency and cost frontier. Recall is the share of exhaustive frontier points the incremental search also returns. The coupled model bills output writes as duration times memory, as in the paper's money equation; the separable model removes worker size from that term. The study protocol was sealed before the 64-query run, which ran once.</p>
+          <p data-claim="C7">Exhaustive frontiers had 178 to 631 points (mean 386), from 19,440 to 810,000 enumerated plans per query.</p>
+        </details>
+        <details>
+          <summary>Limits</summary>
+          <ul>
+            <li data-claim="C10">One rebuilt model with assumed constants, not Odyssey's code. It says nothing about Lambda latency or cost accuracy.</li>
+            <li data-claim="C11">The share of 0.44 is a rough estimate: its interval half-width of 0.12 is wider than the 0.10 precision floor we planned.</li>
+            <li>Exhaustive checks were run only up to 4 stages. No search for prior work on this pruning question was done.</li>
+          </ul>
+        </details>
+        <details>
+          <summary>Evidence</summary>
+          <ol id="claims-list" class="claims"></ol>
+        </details>
+        <details>
+          <summary>Sources and licenses</summary>
+          <ul>
+            <li>Paper: "Odyssey: An End-to-End System for Pareto-Optimal Serverless Query Processing", <a href="https://arxiv.org/abs/2510.24307v2">arXiv 2510.24307v2</a>. Shengda Zhu and Shyam Jesalpura are equal first authors; Boris Grot is the last author.</li>
+            <li>Code on this page and the planner rebuild are ours; no Odyssey code was used.</li>
+            <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+          </ul>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of "Odyssey: An End-to-End System for Pareto-Optimal Serverless Query Processing"; not affiliated with or endorsed by its authors.</p>
+  </footer>
+<p style="padding:1rem;text-align:center;font:inherit"><a href="https://github.com/Harsh23Kashyap/serverless-pareto-frontier-check">Source and supplied research evidence</a></p></body>
+</html>

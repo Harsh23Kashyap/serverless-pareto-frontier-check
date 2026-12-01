@@ -1,0 +1,9 @@
+# Structural numbers that are not results: arXiv id, algorithm, section, figure and license numbers
+2510.24307
+2510
+24307
+2
+1
+9
+10
+4.0
