@@ -1,6 +1,5 @@
 # Paper selection: Boris Grot
 
-Speed rule (Harsh, 1 Dec): at most 2 candidates, take the first that passes the feasibility gate. The contact thread is with Shyam Jesalpura about serverless query cost and latency modeling, so papers from that line were considered first. No pre-screen file exists at tracker/eligibility/boris-grot-edinburgh.json (checked 2026-12-01).
 
 Gate: CPU-only Apple laptop, free tools, pip or npm code, public data, primary experiment under 30 minutes on CPU, scale where the effect still shows, no wall-clock timing claim.
 
