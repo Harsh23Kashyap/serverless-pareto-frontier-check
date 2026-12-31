@@ -1,5 +1,7 @@
 # Exactness of incremental Pareto search in a serverless query planner
 
+[Study website](https://harsh23kashyap.github.io/serverless-pareto-frontier-check/)
+
 This project rebuilds, in Python, the planner search from "Odyssey: An End-to-End System for Pareto-Optimal Serverless Query Processing" (arXiv 2510.24307v2). It checks one statement from the paper. Section 7.4.1 says the Incremental Pareto Boundary Search (Algorithm 2) returns the same cost and latency frontier as exhaustive search. Odyssey's code is not released, so everything here is a separate implementation from the paper's Algorithms 1 and 2 and its appendix cost model, with assumed constants where the paper prints none.
 
 ## Question
